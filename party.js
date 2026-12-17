@@ -53,16 +53,60 @@ document.addEventListener('visibilitychange',()=>{
     else sound.resume();
   }
 });
-seal.onclick=()=>{
+// The pull starts at waist height. The heavier hem follows the upper folds.
+const panels = [...stage.querySelectorAll('.curtain')];
+
+const openingDuration = 3400;
+const sealDelay = 520;
+
+function drawCurtain(panel, right) {
+  const folds = document.createElement('div');
+  const silk = 'linear-gradient(90deg, #12000699, #42001022 26%, #ff97782e 42%, transparent 62%, #0c0000aa 92%, #12000699)';
+  Object.assign(folds.style, {
+    position:'absolute', inset:0, opacity:0,
+    backgroundImage:silk, backgroundSize:'9% 100%'
+  });
+  panel.append(folds);
+  const frames = [];
+  const shading = [];
+  const direction = right ? 1 : -1;
+  for(let step=0; step<=60; step++){
+    const t = step/60;
+    const pull = (1-Math.cos(Math.PI*t))/2;
+    const tension = Math.sin(Math.PI*pull);
+    const width = 1-.975*pull + .30*tension;
+    const shift = 15*tension;
+    const edge = [];
+    for(let row=0; row<=32; row++){
+      const y = row/32;
+      const gather = Math.sin(Math.PI*y);
+      const drag = -(3*(1-y) + 10*gather)*tension;
+      const ripple = 1.25*tension*y*Math.sin(8*y-7*t);
+      const extent = 50 + drag + ripple;
+      edge.push((right ? 100-extent : extent)+'% '+(100*y)+'%');
+    }
+    const wall = right ? 100 : 0;
+    frames.push({
+      transform:'translateX('+direction*shift+'%) scaleX('+width+')',
+      clipPath:'polygon('+wall+'% 0%, '+edge.join(', ')+', '+wall+'% 100%)'
+    });
+    shading.push({opacity:tension, backgroundPosition:direction*pull*21+'% 0%'});
+  }
+  const timing = {duration:openingDuration,delay:sealDelay,fill:'backwards'};
+  folds.animate(shading,timing);
+  const sweep = panel.animate(frames,timing);
+  return sweep.finished.finally(()=>folds.remove());
+}
+
+async function openInvitation(){
   seal.disabled=true;
   stage.classList.add('open');
-  const delay=matchMedia('(prefers-reduced-motion:reduce)').matches?220:2500;
-  setTimeout(()=>{
-    details.inert=false;
-    closeButton.focus({preventScroll:true});
-  },delay);
   startNocturne();
-};
+  await Promise.allSettled(panels.map(panel=>drawCurtain(panel,panel.classList.contains('right'))));
+  details.inert=false;
+  closeButton.focus({preventScroll:true});
+}
+seal.onclick=openInvitation;
 closeButton.onclick=()=>{
   details.inert=true;
   stage.classList.remove('open');
