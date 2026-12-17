@@ -56,10 +56,11 @@ document.addEventListener('visibilitychange',()=>{
 // The pull starts at waist height. The heavier hem follows the upper folds.
 const panels = [...stage.querySelectorAll('.curtain')];
 
-const openingDuration = 3400;
+const curtainDuration = 3400;
 const sealDelay = 520;
 
-function drawCurtain(panel, right) {
+function drawCurtain(panel, closing) {
+  const right = panel.classList.contains('right');
   const folds = document.createElement('div');
   const silk = 'linear-gradient(90deg, #12000699, #42001022 26%, #ff97782e 42%, transparent 62%, #0c0000aa 92%, #12000699)';
   Object.assign(folds.style, {
@@ -92,7 +93,12 @@ function drawCurtain(panel, right) {
     });
     shading.push({opacity:tension, backgroundPosition:direction*pull*21+'% 0%'});
   }
-  const timing = {duration:openingDuration,delay:sealDelay,fill:'backwards'};
+  const timing = {
+    duration:curtainDuration,
+    delay:closing ? 0 : sealDelay,
+    direction:closing ? 'reverse' : 'normal',
+    fill:'backwards'
+  };
   folds.animate(shading,timing);
   const sweep = panel.animate(frames,timing);
   return sweep.finished.finally(()=>folds.remove());
@@ -102,19 +108,24 @@ async function openInvitation(){
   seal.disabled=true;
   stage.classList.add('open');
   startNocturne();
-  await Promise.allSettled(panels.map(panel=>drawCurtain(panel,panel.classList.contains('right'))));
+  await Promise.allSettled(panels.map(panel=>drawCurtain(panel,false)));
   details.inert=false;
   closeButton.focus({preventScroll:true});
 }
 seal.onclick=openInvitation;
-closeButton.onclick=()=>{
+closeButton.onclick=async ()=>{
   details.inert=true;
-  stage.classList.remove('open');
+  stage.classList.replace('open','closing');
   sound?.suspend();
-  setTimeout(()=>{
-    seal.disabled=false;
-    seal.focus({preventScroll:true});
-  },matchMedia('(prefers-reduced-motion:reduce)').matches?220:2450);
+  await Promise.allSettled(panels.map(panel=>drawCurtain(panel,true)));
+  stage.classList.remove('closing');
+  const stamp = seal.animate([
+    {opacity:0,transform:'translateY(-2.5cqw) scale(1.09)'},
+    {opacity:1,transform:'translateY(0) scale(1)'}
+  ],{duration:720,delay:180,easing:'ease-out',fill:'backwards'});
+  await stamp.finished.catch(()=>{});
+  seal.disabled=false;
+  seal.focus({preventScroll:true});
 };
 for(const button of document.querySelectorAll('[data-panel]')){
   button.onclick=()=>document.getElementById(button.dataset.panel).showModal();

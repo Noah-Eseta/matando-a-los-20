@@ -14,13 +14,15 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffdc91;outline-offset:3p
 main{width:min(100vw,56.25dvh);height:100dvh;position:relative;container-type:inline-size;overflow:hidden;text-align:center;background:#170805;box-shadow:0 0 90px #4e0a1288}
 .scene,.curtain,.cover,.details,.lights{position:absolute;inset:0}
 .scene{background:url(scene1.jpg) center/100% 100%}
-.curtain{background:url(scene0.jpg) center/100% 100%;transform-origin:left center;clip-path:inset(0 49.95% 0 0);transition:transform 1.85s cubic-bezier(.66,0,.18,1);pointer-events:none}
+.curtain{background:url(scene0.jpg) center/100% 100%;transform-origin:left center;clip-path:inset(0 49.95% 0 0);pointer-events:none}
 .right{transform-origin:right center;clip-path:inset(0 0 0 50%)}
 .open .curtain{transform:scaleX(.025);transition:none}
 .lights{pointer-events:none;mix-blend-mode:screen}
 .flame{position:absolute;width:4%;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(ellipse 18% 50%,#fffadf 8%,#ffb241a6 40%,transparent 90%);filter:drop-shadow(0 0 5px #ff9629);transform-origin:center bottom;animation:flicker 1.23s infinite alternate ease-in-out}
 @keyframes flicker{0%,65%{transform:scaleY(.7) skewX(6deg);opacity:.4}35%,100%{transform:scaleY(1.23) skewX(-6deg);opacity:1}}
-.cover{transition:opacity .65s 1.8s;pointer-events:none;text-shadow:0 3px 10px #210000}
+.cover{transition:opacity .65s;pointer-events:none;text-shadow:0 3px 10px #210000}
+.closing .cover{opacity:0;transition:none}
+.closing #seal{opacity:0;transition:none;pointer-events:none}
 .open .cover{opacity:0;transition:opacity .42s .17s}
 h1,h2,p{margin:0;font-weight:400}
 h1{position:absolute;top:23%;width:100%}
@@ -88,4 +90,4 @@ input,select,.send{display:block;margin:12px 0;width:100%;font:16px 'DM Sans';pa
 <dialog id="dress"><button class="dismiss" aria-label="Cerrar">×</button><h3>Vestimenta</h3><p>Para una noche a la luz de las velas, te sugiero un look de fiesta en negro, borgoña o champán.</p><div class="colors"><i style="background:#100e10"></i><i style="background:#851b32"></i><i style="background:#ead1a7"></i></div></dialog>
 <dialog id="rsvp"><button class="dismiss" aria-label="Cerrar">×</button><h3>Confirmar asistencia</h3><form><input name="guest" aria-label="Tu nombre" placeholder="Tu nombre" required maxlength="70" pattern=".*\S.*"><select name="reply" aria-label="Asistencia"><option>¡Sí, asistiré!</option><option>No podré asistir.</option></select><p>Elige en WhatsApp a quien te envió la invitación.</p><button class="send">Continuar a WhatsApp</button></form></dialog>
 </main>
-<script src="party.js?v=b6ed591"></script></body></html>
+<script src="party.js?v=curtain-close-1"></script></body></html>
