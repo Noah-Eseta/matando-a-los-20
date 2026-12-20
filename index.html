@@ -3,58 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#170408">
-<title>Mis 30 · 30 de diciembre</title>
+<meta name="theme-color" content="#1b1021">
+<title>Culto Party · Mis 30 · 30 de diciembre</title>
 <link rel="stylesheet" href="fonts.css">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#100304;color:#ffeacf;display:grid;place-items:center;height:100dvh;overflow:hidden;font-family:'DM Sans',sans-serif}
-button,a{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-decoration:none}
-button:focus-visible,a:focus-visible{outline:2px solid #ffdc91;outline-offset:3px}
-main{width:min(100vw,56.25dvh);height:100dvh;position:relative;container-type:inline-size;overflow:hidden;text-align:center;background:#170805;box-shadow:0 0 90px #4e0a1288}
-.scene,.curtain,.cover,.details,.lights{position:absolute;inset:0}
-.scene{background:url(scene1.jpg) center/100% 100%}
-.curtain{background:url(scene0.jpg) center/100% 100%;transform-origin:left center;clip-path:inset(0 49.95% 0 0);pointer-events:none}
-.right{transform-origin:right center;clip-path:inset(0 0 0 50%)}
-.open .curtain{transform:scaleX(.025);transition:none}
-.lights{pointer-events:none;mix-blend-mode:screen}
-.flame{position:absolute;width:4%;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(ellipse 18% 50%,#fffadf 8%,#ffb241a6 40%,transparent 90%);filter:drop-shadow(0 0 5px #ff9629);transform-origin:center bottom;animation:flicker 1.23s infinite alternate ease-in-out}
-@keyframes flicker{0%,65%{transform:scaleY(.7) skewX(6deg);opacity:.4}35%,100%{transform:scaleY(1.23) skewX(-6deg);opacity:1}}
-.cover{transition:opacity .65s;pointer-events:none;text-shadow:0 3px 10px #210000}
-.closing .cover{opacity:0;transition:none}
-.closing #seal{opacity:0;transition:none;pointer-events:none}
-.open .cover{opacity:0;transition:opacity .42s .17s}
-h1,h2,p{margin:0;font-weight:400}
-h1{position:absolute;top:15%;width:100%}
-.script{font:400 13cqw/1.2 'Great Vibes',cursive;display:block}
-.caps{font:500 2.8cqw/1.6 'DM Sans',sans-serif;letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;display:block}
-.rule{display:flex;align-items:center;justify-content:center;gap:4cqw;color:#f4d39e}
-.rule:before,.rule:after{content:'';width:13cqw;height:1px;background:linear-gradient(90deg,transparent,#d1a46c)}
-.rule:after{transform:rotate(180deg)}
-.number{display:block;font:400 25cqw/1.08 Georgia,serif;letter-spacing:-.075em;padding-right:.075em; font-variant-numeric:lining-nums;background:linear-gradient(#fff7de 15%,#f7ce8e 62%,#cb914b);background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 6px #290008)}
-#seal{position:absolute;top:50%;left:50%;translate:-50% -50%;width:16cqw;height:16cqw;pointer-events:auto;display:grid;place-items:center;transition:transform .6s,opacity .5s;border-radius:50%}
-.wax{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 38% 18%,#9e3440,#68101f 56%,#370610);border:1px solid #e1b177;box-shadow:0 4px 14px #110004bb,inset 0 1px 3px #ffc99066,inset 0 -3px 6px #290009;animation:pulse 3s infinite ease-in-out}
-.wax:before{content:'';position:absolute;inset:1.15cqw;border:1px solid #eec48d88;border-radius:50%}
-.wax svg{width:44%;height:44%;stroke:#ffe2ac;stroke-width:1.3;stroke-linejoin:round;fill:none}
-#seal small{position:absolute;top:calc(100% + 3.6cqw);left:50%;translate:-50% 0;font-size:2.65cqw;letter-spacing:.2em;text-indent:.2em;white-space:nowrap;color:#ffe1b4}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045);filter:brightness(1.15)}}.open #seal{pointer-events:none;transform:translateY(-6cqw) scale(1.2);opacity:0}
-.details{opacity:0;transition:opacity .45s;display:flex;align-items:center;flex-direction:column;top:10%;bottom:41.8%;justify-content:space-between}
-.open .details{opacity:1;transition-delay:2.42s}
-h2 .script{font-size:9.4cqw}
-h2 .number{font:400 18cqw/1 Georgia,serif;letter-spacing:-.055em;padding-right:.055em;background:none;margin-top:1cqw}
-.open .number b{animation:appear .85s 2.74s both}
-.number b{font-weight:400;color:#ffdda2}
-@keyframes appear{from{opacity:0;filter:blur(6px);translate:0 5px}to{opacity:1;filter:blur(0);translate:0 0}}
-.open .details> :not(h2){animation:appear .85s 3.44s both}
-.message{font:italic 500 4.35cqw/1.21 Cormorant,serif}
-.date{border-block:1px solid #c99a626b;padding:1.55cqw 0;font:3.95cqw Georgia,serif;width:70%;color:#ffdda6}
-address{font-style:normal;font-size:3.4cqw}
-nav{display:flex;width:78%;justify-content:space-between}
-nav>*{display:grid;justify-items:center;align-content:center;width:33%;font-size:3.1cqw;gap:1.2cqw;min-height:44px}
-nav svg{width:8.4cqw;height:8.4cqw;border:1px solid #bf935b;border-radius:50%;padding:1.7cqw;stroke:#ffdc9f;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
-nav>*:active svg{background:#752231}
-#close{font-size:2.6cqw;letter-spacing:.17em;text-transform:uppercase;padding:1.4cqw 3cqw;color:#ecd0ab}
-dialog{background:linear-gradient(145deg,#440e19,#190609);color:#ffedd4;border:1px solid #bb875b;width:min(86vw,365px);padding:32px 24px 28px;text-align:center}
+body{margin:0;display:grid;place-items:center;height:100dvh;background:#130f1a;color:#fff1d7;font-family:'DM Sans',sans-serif}
+button,a{appearance:none;font:inherit;color:inherit;padding:0;background:none;text-decoration:none;border:0;cursor:pointer}
+:focus-visible{outline:1px solid #ffdf96;outline-offset:4px}
+main{width:min(100vw,56.25dvh);aspect-ratio:9/16;position:relative;container-type:inline-size;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 49%,#642538,#391427 53%,#160f21);box-shadow:0 0 80px #080511}
+main:before,.stars,.bank,.bank:before{content:'';position:absolute;inset:0;pointer-events:none}
+main:before{background:radial-gradient(ellipse at 50% 8%,#59435b,#282338 40%,#131526 75%,#382434);opacity:0;transition:opacity 2.3s}
+.open:before{opacity:1}
+.stars i{position:absolute;width:var(--w);aspect-ratio:1;background:#ffe4a4;border-radius:50%;animation:glint var(--t) ease-in-out infinite alternate;animation-delay:var(--d)}
+.stars .spark{clip-path:polygon(50% 0,56% 39%,81% 21%,61% 44%,100% 50%,61% 56%,81% 79%,56% 61%,50% 100%,44% 61%,19% 79%,39% 56%,0 50%,39% 44%,19% 21%,44% 39%)}
+@keyframes glint{from{opacity:.3;transform:scale(.7)}to{opacity:1;transform:scale(1.1)}}
+.bank{inset:-2%;transition:transform 3s cubic-bezier(.45,0,.18,1) .25s}
+.bank:before{background:url(clouds.png) center/100% 100%;clip-path:inset(0 50% 0 0);animation:breeze 8s ease-in-out infinite alternate}
+.right:before{clip-path:inset(0 0 0 50%);animation-delay:-5s}
+@keyframes breeze{from{translate:0 -1%}to{translate:0 1%}}
+.open .left{transform:translateX(-19%)}
+.open .right{transform:translateX(19%)}
+h1,h2,p{font-weight:400;margin:0}
+h1,.hint,.details,#seal{position:absolute;left:50%;translate:-50% -50%}
+h1,.hint{width:100%;transition:opacity .85s 2.3s}
+h1{top:28%;font:italic 500 11.6cqw/1 Cormorant,serif;text-shadow:0 2px 12px #240b15}
+.hint,.label,#close{text-transform:uppercase;letter-spacing:.23em;text-indent:.23em;font-size:2.7cqw}
+.hint{top:68%;color:#ffe4b1;pointer-events:none}
+.hint:after{display:block;content:'✦';font-size:5cqw;margin-top:3cqw}
+.open h1,.open .hint{opacity:0;transition-delay:0s}
+#seal{top:50%;width:38%;aspect-ratio:1;border-radius:50%;transition:top 2.45s .45s,transform 2.45s .45s;opacity:1}
+#seal img{width:100%;display:block;animation:shine 3.5s infinite alternate ease-in-out}
+@keyframes shine{from{filter:drop-shadow(0 0 6px #ffbf5644)}to{filter:drop-shadow(0 0 18px #ffbb4c88);scale:1.04}}
+#seal:before,#seal:after{content:'';position:absolute;inset:-9%;border-radius:100%;border:1px solid #efd39477}
+#seal:after{inset:-15%;border-style:dotted}
+.open #seal{top:13%;transform:scale(.48);pointer-events:none}
+.details{top:51%;width:86%;height:58%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;opacity:0;transition:opacity .55s}
+.open .details{opacity:1;transition:opacity 1.25s 2.25s}
+.label{color:#ffdfaa}
+h2{font:400 19cqw/.98 Georgia,serif;color:#ffe2a7}
+h2 span{display:block;margin-bottom:2cqw}
+.message{font:italic 500 4.8cqw/1.18 Cormorant,serif}
+.date{border-block:1px solid #dbba7870;color:#ffe5b1;padding:2.6cqw 0;width:85%;font:4.1cqw Georgia,serif}
+address{font:3.5cqw 'DM Sans'}
+nav{width:94%;display:flex}
+nav>*{width:33.33%;display:grid;justify-items:center;gap:1.5cqw;font-size:3.25cqw;min-height:44px}
+nav svg{width:9.6cqw;height:9.6cqw;border:1px solid #d5b67e;border-radius:50%;padding:2cqw;stroke:#ffe2a7;stroke-width:1.45;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#close{color:#f2d6a5;padding:2cqw}
+dialog{background:linear-gradient(145deg,#392c43,#121526);color:#ffedd4;border:1px solid #bb875b;width:min(86vw,365px);padding:32px 24px 28px;text-align:center}
 dialog[open]{animation:appear .55s both}
 dialog::backdrop{background:#0b0002b8;backdrop-filter:blur(4px)}
 dialog h3{font:italic 36px Cormorant,serif;margin:0 0 14px}
@@ -62,15 +58,22 @@ dialog p{line-height:1.5}
 .dismiss{position:absolute;top:0;right:0;width:42px;height:42px;font-size:23px}
 .colors{display:flex;justify-content:center;gap:14px;margin:22px auto}
 .colors i{width:38px;height:38px;border-radius:50%;border:1px solid #f8d39c80}
-input,select,.send{display:block;margin:12px 0;width:100%;font:16px 'DM Sans';padding:12px;background:#fff2df;color:#380e16;border:0;border-radius:3px}
+input,select,.send{display:block;margin:12px 0;width:100%;font:16px 'DM Sans';padding:12px;background:#fff2df;color:#231831;border:0;border-radius:3px}
 .send{background:#efc995}
-@media(prefers-reduced-motion:reduce){*:not(.open .details, .open .details > *, .open .number b){animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.2s!important;transition-delay:0s!important}}
+
+@keyframes appear{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){.bank:before,#seal img,.stars i{animation:none}}
 </style></head>
 <body><main>
-<div class="scene" aria-hidden="true"></div>
+<div class="stars" aria-hidden="true"></div>
+<div class="bank left" aria-hidden="true"></div><div class="bank right" aria-hidden="true"></div>
+<h1>Culto Party</h1>
+<button id="seal" aria-label="Abrir invitación"><img src="sun.png" alt=""></button>
+<div class="hint">Toca el sol para abrir</div>
 <section class="details" inert>
-<h2><span class="script">Bienvenidos a mis</span> <span class="number"><b>30</b></span></h2>
-<p class="message">¡Ven a celebrar conmigo<br>y a brindar por lo que viene!</p>
+<div class="label">✦ &nbsp; Culto Party &nbsp; ✦</div>
+<h2><span class="label">Celebremos mis</span>30</h2>
+<p class="message">¡Ven a brindar conmigo<br>por una nueva vuelta al sol!</p>
 <div class="date">30 de diciembre &nbsp;·&nbsp; 9:00 p.&nbsp;m.</div>
 <address>Luis Sánchez n.º&nbsp;139</address>
 <nav>
@@ -80,12 +83,7 @@ input,select,.send{display:block;margin:12px 0;width:100%;font:16px 'DM Sans';pa
 </nav>
 <button id="close">Cerrar invitación</button>
 </section>
-<div class="curtain" aria-hidden="true"></div><div class="curtain right" aria-hidden="true"></div>
-<section class="cover">
-<h1><span class="script">Celebremos</span><span class="caps rule">mis</span><span class="number">30</span></h1>
-<button id="seal" aria-label="Abrir invitación"><span class="wax"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></span><small class="caps">Abrir invitación</small></button>
-</section>
-<dialog id="dress"><button class="dismiss" aria-label="Cerrar">×</button><h3>Vestimenta</h3><p>Para una noche a la luz de las velas, te sugiero un atuendo de fiesta en negro, borgoña o champán.</p><div class="colors"><i style="background:#100e10"></i><i style="background:#851b32"></i><i style="background:#ead1a7"></i></div></dialog>
+<dialog id="dress"><button class="dismiss" aria-label="Cerrar">×</button><h3>Vestimenta</h3><p>Para una noche bajo las estrellas, te sugiero un atuendo de fiesta en negro, borgoña o champán.</p><div class="colors"><i style="background:#100e10"></i><i style="background:#851b32"></i><i style="background:#ead1a7"></i></div></dialog>
 <dialog id="rsvp"><button class="dismiss" aria-label="Cerrar">×</button><h3>Confirmar asistencia</h3><form><input name="guest" aria-label="Tu nombre" placeholder="Tu nombre" required maxlength="70" pattern=".*\S.*"><select name="reply" aria-label="Asistencia"><option>¡Sí, asistiré!</option><option>No podré asistir.</option></select><p>Revisa el mensaje y pulsa «Enviar» en WhatsApp.</p><button class="send">Continuar en WhatsApp</button></form></dialog>
 </main>
-<script src="party.js?v=rsvp-2"></script></body></html>
+<script src="celestial.js"></script></body></html>
