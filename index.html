@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#170408">
-<title>Matando a los 20 · 30 de diciembre</title>
+<title>Mis 30 · 30 de diciembre</title>
 <link rel="stylesheet" href="fonts.css">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -25,37 +25,35 @@ main{width:min(100vw,56.25dvh);height:100dvh;position:relative;container-type:in
 .closing #seal{opacity:0;transition:none;pointer-events:none}
 .open .cover{opacity:0;transition:opacity .42s .17s}
 h1,h2,p{margin:0;font-weight:400}
-h1{position:absolute;top:23%;width:100%}
-.script{font:400 17cqw/1.12 'Great Vibes',cursive;display:block}
-.caps{font:500 3.25cqw/1.4 'DM Sans',sans-serif;letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;display:block}
+h1{position:absolute;top:15%;width:100%}
+.script{font:400 13cqw/1.2 'Great Vibes',cursive;display:block}
+.caps{font:500 2.8cqw/1.6 'DM Sans',sans-serif;letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;display:block}
 .rule{display:flex;align-items:center;justify-content:center;gap:4cqw;color:#f4d39e}
 .rule:before,.rule:after{content:'';width:13cqw;height:1px;background:linear-gradient(90deg,transparent,#d1a46c)}
 .rule:after{transform:rotate(180deg)}
-.number{display:block;font:400 34cqw/.96 Georgia,serif;letter-spacing:-.075em;padding-right:.075em;background:linear-gradient(#fff7de 15%,#f7ce8e 62%,#cb914b);background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 6px #290008)}
-#seal{position:absolute;top:65%;left:50%;translate:-50% 0;pointer-events:auto;display:grid;justify-items:center;gap:4cqw;transition:transform .6s,opacity .5s}
-.wax{display:grid;place-items:center;width:20cqw;aspect-ratio:1;border-radius:49% 54% 47% 52%;background:radial-gradient(ellipse at 36% 24%,#bb3d3e,#861522 48%,#4a030d 86%);box-shadow:inset 1px 2px 3px #f88a67,inset 0 -3px 4px #390006,0 4px 9px #170002;animation:pulse 3s infinite ease-in-out}
-.wax span{width:83%;height:83%;display:grid;place-items:center;border-radius:50%;border:1px solid #d98459;box-shadow:0 0 0 2px #630b12,inset 1px 2px 4px #420207;color:#ffda93;font:italic 10cqw Cormorant,serif;text-shadow:1px 2px 1px #460005}
-#seal small{font-size:3cqw;letter-spacing:.18em;white-space:nowrap}
-@keyframes pulse{50%{transform:scale(1.06);box-shadow:inset 1px 2px 3px #f88a67,0 0 25px #fca45855}}
-.open #seal{pointer-events:none;transform:translateY(-6cqw) scale(1.2);opacity:0}
-.details{opacity:0;transition:opacity .45s;display:flex;align-items:center;flex-direction:column;top:9.5%;bottom:40%;justify-content:space-evenly}
+.number{display:block;font:400 25cqw/1.08 Georgia,serif;letter-spacing:-.075em;padding-right:.075em; font-variant-numeric:lining-nums;background:linear-gradient(#fff7de 15%,#f7ce8e 62%,#cb914b);background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 6px #290008)}
+#seal{position:absolute;top:50%;left:50%;translate:-50% -50%;width:16cqw;height:16cqw;pointer-events:auto;display:grid;place-items:center;transition:transform .6s,opacity .5s;border-radius:50%}
+.wax{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 38% 18%,#9e3440,#68101f 56%,#370610);border:1px solid #e1b177;box-shadow:0 4px 14px #110004bb,inset 0 1px 3px #ffc99066,inset 0 -3px 6px #290009;animation:pulse 3s infinite ease-in-out}
+.wax:before{content:'';position:absolute;inset:1.15cqw;border:1px solid #eec48d88;border-radius:50%}
+.wax svg{width:44%;height:44%;stroke:#ffe2ac;stroke-width:1.3;stroke-linejoin:round;fill:none}
+#seal small{position:absolute;top:calc(100% + 3.6cqw);left:50%;translate:-50% 0;font-size:2.65cqw;letter-spacing:.2em;text-indent:.2em;white-space:nowrap;color:#ffe1b4}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045);filter:brightness(1.15)}}.open #seal{pointer-events:none;transform:translateY(-6cqw) scale(1.2);opacity:0}
+.details{opacity:0;transition:opacity .45s;display:flex;align-items:center;flex-direction:column;top:10%;bottom:41.8%;justify-content:space-between}
 .open .details{opacity:1;transition-delay:2.42s}
-h2 .script{font-size:11.7cqw}
-h2 .number{font-size:24cqw;position:relative;background:none}
-.open h2 .number:after{content:'20';position:absolute;inset:0;color:#ffe9c9;animation:smoke 1.3s 2.49s both}
-.open .number b{animation:appear 1s 3.14s both}
+h2 .script{font-size:9.4cqw}
+h2 .number{font:400 18cqw/1 Georgia,serif;letter-spacing:-.055em;padding-right:.055em;background:none;margin-top:1cqw}
+.open .number b{animation:appear .85s 2.74s both}
 .number b{font-weight:400;color:#ffdda2}
-@keyframes smoke{to{opacity:0;filter:blur(12px);transform:translateY(-7cqw) scale(1.15)}}
 @keyframes appear{from{opacity:0;filter:blur(6px);translate:0 5px}to{opacity:1;filter:blur(0);translate:0 0}}
 .open .details> :not(h2){animation:appear .85s 3.44s both}
-.message{font:italic 500 5.2cqw/1.1 Cormorant,serif}
-.date{border-block:1px solid #c99a626b;padding:2cqw 0;font:4.65cqw Georgia,serif;width:78%;color:#ffdda6}
-address{font-style:normal;font-size:3.9cqw}
-nav{display:flex;width:85%;justify-content:space-between}
-nav>*{display:grid;justify-items:center;align-content:center;width:33%;font-size:3.45cqw;gap:1.2cqw;min-height:44px}
-nav svg{width:9cqw;height:9cqw;border:1px solid #bf935b;border-radius:50%;padding:1.7cqw;stroke:#ffdc9f;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.message{font:italic 500 4.35cqw/1.21 Cormorant,serif}
+.date{border-block:1px solid #c99a626b;padding:1.55cqw 0;font:3.95cqw Georgia,serif;width:70%;color:#ffdda6}
+address{font-style:normal;font-size:3.4cqw}
+nav{display:flex;width:78%;justify-content:space-between}
+nav>*{display:grid;justify-items:center;align-content:center;width:33%;font-size:3.1cqw;gap:1.2cqw;min-height:44px}
+nav svg{width:8.4cqw;height:8.4cqw;border:1px solid #bf935b;border-radius:50%;padding:1.7cqw;stroke:#ffdc9f;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
 nav>*:active svg{background:#752231}
-#close{font-size:3cqw;letter-spacing:.17em;text-transform:uppercase;padding:1.8cqw;color:#ecd0ab}
+#close{font-size:2.6cqw;letter-spacing:.17em;text-transform:uppercase;padding:1.4cqw 3cqw;color:#ecd0ab}
 dialog{background:linear-gradient(145deg,#440e19,#190609);color:#ffedd4;border:1px solid #bb875b;width:min(86vw,365px);padding:32px 24px 28px;text-align:center}
 dialog[open]{animation:appear .55s both}
 dialog::backdrop{background:#0b0002b8;backdrop-filter:blur(4px)}
@@ -72,7 +70,7 @@ input,select,.send{display:block;margin:12px 0;width:100%;font:16px 'DM Sans';pa
 <div class="scene" aria-hidden="true"></div>
 <section class="details" inert>
 <h2><span class="script">Bienvenidos a mis</span> <span class="number"><b>30</b></span></h2>
-<p class="message">Despidamos juntos mis veinte.<br>¡Ven a brindar conmigo por lo que viene!</p>
+<p class="message">¡Ven a celebrar conmigo<br>y a brindar por lo que viene!</p>
 <div class="date">30 de diciembre &nbsp;·&nbsp; 9:00 p.&nbsp;m.</div>
 <address>Luis Sánchez n.º&nbsp;139</address>
 <nav>
@@ -84,8 +82,8 @@ input,select,.send{display:block;margin:12px 0;width:100%;font:16px 'DM Sans';pa
 </section>
 <div class="curtain" aria-hidden="true"></div><div class="curtain right" aria-hidden="true"></div>
 <section class="cover">
-<h1><span class="script">Matando</span><span class="caps rule">a los</span><span class="number">20</span></h1>
-<button id="seal" aria-label="Abrir invitación"><span class="wax"><span>✧</span></span><small class="caps">Toca el sello</small></button>
+<h1><span class="script">Celebremos</span><span class="caps rule">mis</span><span class="number">30</span></h1>
+<button id="seal" aria-label="Abrir invitación"><span class="wax"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></span><small class="caps">Abrir invitación</small></button>
 </section>
 <dialog id="dress"><button class="dismiss" aria-label="Cerrar">×</button><h3>Vestimenta</h3><p>Para una noche a la luz de las velas, te sugiero un atuendo de fiesta en negro, borgoña o champán.</p><div class="colors"><i style="background:#100e10"></i><i style="background:#851b32"></i><i style="background:#ead1a7"></i></div></dialog>
 <dialog id="rsvp"><button class="dismiss" aria-label="Cerrar">×</button><h3>Confirmar asistencia</h3><form><input name="guest" aria-label="Tu nombre" placeholder="Tu nombre" required maxlength="70" pattern=".*\S.*"><select name="reply" aria-label="Asistencia"><option>¡Sí, asistiré!</option><option>No podré asistir.</option></select><p>Elige en WhatsApp a quien te envió la invitación.</p><button class="send">Continuar en WhatsApp</button></form></dialog>
