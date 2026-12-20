@@ -140,5 +140,5 @@ document.querySelector('form').onsubmit=e=>{
   e.preventDefault();
   const data=new FormData(e.target);
   const message='Hola, soy '+data.get('guest').trim()+'. Sobre tu fiesta del 30 de diciembre: '+data.get('reply');
-  window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank','noopener');
+  window.open('https://wa.me/34681091919?text='+encodeURIComponent(message),'_blank','noopener');
 };
