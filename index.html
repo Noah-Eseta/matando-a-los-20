@@ -15,7 +15,7 @@ main{width:min(100vw,56.25dvh);aspect-ratio:9/16;position:relative;container-typ
 main:before,.stars,.bank,.bank:before{content:'';position:absolute;inset:0;pointer-events:none}
 main:before{background:radial-gradient(ellipse at 50% 8%,#59435b,#282338 40%,#131526 75%,#382434);opacity:0;transition:opacity 2.3s}
 .open:before{opacity:1}
-.stars i{position:absolute;width:var(--w);aspect-ratio:1;background:#ffe4a4;border-radius:50%;animation:glint var(--t) ease-in-out infinite alternate;animation-delay:var(--d)}
+.stars{transition:opacity .6s 2.3s}.open .stars{mask-image:radial-gradient(ellipse 53% 52%,transparent 70%,black 100%);opacity:.78;transition-delay:0s}.stars i{position:absolute;width:var(--w);aspect-ratio:1;background:#ffe4a4;border-radius:50%;animation:glint var(--t) ease-in-out infinite alternate;animation-delay:var(--d)}
 .stars .spark{clip-path:polygon(50% 0,56% 39%,81% 21%,61% 44%,100% 50%,61% 56%,81% 79%,56% 61%,50% 100%,44% 61%,19% 79%,39% 56%,0 50%,39% 44%,19% 21%,44% 39%)}
 @keyframes glint{from{opacity:.3;transform:scale(.7)}to{opacity:1;transform:scale(1.1)}}
 .bank{inset:-2%;transition:transform 3s cubic-bezier(.45,0,.18,1) .25s}
