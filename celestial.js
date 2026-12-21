@@ -12,50 +12,30 @@ for(let i=0;i<145;i++){
  star.style.cssText='left:'+x+'%;top:'+y+'%;translate:-50% -50%;--w:'+size+'cqw;--t:'+(1.5+Math.random()*3)+'s;--d:-'+Math.random()*5+'s';
  sky.append(star);
 }
-let sound;
-function startNocturne(){
-  if(!window.AudioContext) return;
-  if(!sound){
-    sound = new AudioContext();
-    const score = [[146.83,220,349.23,440],[116.54,174.61,293.66,440],[130.81,196,329.63,392],[110,164.81,277.18,329.63]];
-    let measure=0;
-    function chord(){
-      if(sound.state!=='running') return;
-      const start=sound.currentTime;
-      score[measure++ % score.length].forEach((frequency,i)=>{
-        const tone=sound.createOscillator();
-        const envelope=sound.createGain();
-        const t=start+i*.61;
-        tone.frequency.value=frequency;
-        envelope.gain.setValueAtTime(0,t);
-        envelope.gain.linearRampToValueAtTime(.035,t+.18);
-        envelope.gain.exponentialRampToValueAtTime(.0001,t+5);
-        tone.connect(envelope).connect(sound.destination);
-        tone.start(t);
-        tone.stop(t+5);
-      });
-    }
-    sound.resume().then(chord);
-    setInterval(chord,4200);
-  } else sound.resume();
+const sound = document.querySelector('audio');
+function playMusic(){
+ if (!document.hidden && stage.classList.contains('open')) {
+   sound.play().catch(()=>{});
+ }
 }
 document.addEventListener('visibilitychange',()=>{
-  if(sound && stage.classList.contains('open')){
-    if(document.hidden) sound.suspend();
-    else sound.resume();
-  }
+ if(document.hidden) sound.pause();
+ else playMusic();
 });
+window.addEventListener('pagehide',()=>sound.pause());
+window.addEventListener('pageshow',playMusic);
 
 seal.onclick=()=>{
  seal.disabled=true;
  stage.classList.add('open');
- startNocturne();
+ sound.currentTime=0;
+ playMusic();
  setTimeout(()=>{details.inert=false;closeButton.focus({preventScroll:true})},3100);
 };
 closeButton.onclick=()=>{
  details.inert=true;
  stage.classList.remove('open');
- sound?.suspend();
+ sound.pause();
  setTimeout(()=>{seal.disabled=false;seal.focus({preventScroll:true})},3100);
 };
 for(const button of document.querySelectorAll('[data-panel]')){
